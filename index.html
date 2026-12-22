@@ -830,7 +830,15 @@ button.switch[aria-pressed=true]:before,#strongTest:checked:before{transform:tra
   #modal[data-view=settings] #strongTest{transform:scale(1.35);margin-right:6px}
   #testForm button,#giftForm button,.settingsEnd button{height:34px;min-width:71px}
   #modal #testForm input,#modal #giftForm input{padding:6px}
-}#load{
+}
+#stageList{overflow-anchor:none}
+#clearCount{color:#f1d9ae;font-size:16rem;letter-spacing:.25rem;font-weight:650}
+#lobby .stageCard.complete{border-color:#8fb28d95}
+#lobby .stageCard.complete .stageStatus{color:#c3debe}
+#lobby .stageCard.complete .goStage{color:#e7f4d4;background:#466248}
+#lobby .stageCard.complete .recordScore{color:#ffdd9a}
+.portrait #lobby .stageCard.complete .features{gap:4rem;font-size:11.5rem}
+#load{
   display:flex;box-sizing:border-box;align-items:flex-end;justify-content:center;position:fixed;inset:0;
   background:#1f160f url('./assets/hero-2d57b1713e.webp') center 24% / cover no-repeat;
   padding:0 24px max(11vh,calc(env(safe-area-inset-bottom) + 22px));z-index:50;isolation:isolate;pointer-events:auto;
@@ -877,11 +885,11 @@ button.switch[aria-pressed=true]:before,#strongTest:checked:before{transform:tra
       <div class="listTop">
         <button id="toTitle" aria-label="返回主界面" title="返回主界面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
         <h2>选择关卡</h2><div class="headActions"><button id="techOpen" class="techLink"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v9M5 9v2q0 3 3 3h8q3 0 3-3V9"/><circle cx="5" cy="6" r="2.7"/><circle cx="19" cy="6" r="2.7"/><circle cx="12" cy="6" r="2.7"/><path d="m12 16 3 3-3 3-3-3z"/></svg>科技树 <span class="wallet"></span></button><button id="listGear" hidden title="设置" aria-label="设置"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M9 2h6l.6 2.6 2 .9 2.6-.9 2.6 4.7-2 1.8v2.1l2 1.6-2.6 4.6-2.6-.8-2 .9L15 22H9l-.6-2.5-2-.9-2.6.8-2.6-4.6 2-1.6v-2.1l-2-1.8 2.6-4.7 2.6.9 2-.9Z"/><circle cx="12" cy="12" r="3.6"/></svg></button><button id="toTest" class="testButton" hidden>指定关卡</button></div>
-        <div class="completion"><span id="clearCount">已通关 0 关</span><i><b id="fillCount"></b></i></div>
+        <div class="completion"><button id="clearCount" title="定位当前关卡" aria-label="定位当前关卡">已通关 0 关</button><i><b id="fillCount"></b></i></div>
         <button id="scoreGuide" aria-label="查看计分规则">计分规则</button>
       </div>
       <div id="listFrame">
-        <div id="stageList" tabindex="0" aria-label="全部 15 关"></div>
+        <div id="stageList" tabindex="0" aria-label="已通关的关卡和 15 个未通关关卡"></div>
       </div>
     </section>
   </div>
@@ -3607,7 +3615,7 @@ function showTitle(){showLobby(true)}
 function showHome(){
   const returning=!atHome||menu==='result'
   showLobby(false)
-  if(returning)revealStage(testing?testLevel:completed)
+  if(returning)revealStage(testing?testLevel:(G.phase==='won'?Math.min(stageIndex+1,completed):stageIndex))
 }
 function deployStage(index,team){
   if(!canEnter(index)||!teamValid(team))return false
@@ -4021,7 +4029,7 @@ function storedFrontier(){
 }
 let completed=Math.max(storedFrontier(),fromOld)
 function cleared(){return completed}
-function canEnter(i){return Number.isSafeInteger(i)&&i>=0&&i<MAX_STAGE&&(testing||i===completed)}
+function canEnter(i){return Number.isSafeInteger(i)&&i>=0&&i<MAX_STAGE&&(testing||i<=completed)}
 function available(k){return allCats.includes(k)&&(testing||unlockAt[k]<=completed)}
 function teamValid(list){return Array.isArray(list)&&list.length===4&&new Set(list).size===4&&list.every(available)}
 function stageHigh(index){
@@ -4033,6 +4041,7 @@ function stageHigh(index){
 function unlockBanner(win,award){
   if(testing)return '<div class="reward"><b>管理员测试 · 不计入存档</b></div>'
   if(!win)return ''
+  if(!award)return '<div class="reward"><b>第 '+(stageIndex+1)+' 关 · 再次通关</b></div>'
   const cat=allCats.find(k=>unlockAt[k]===stageIndex+1)
   return '<div class="reward">'+(cat?img(cat+'Face'):'')+'<b>'+(cat?'解锁'+TOWERS[cat].name:'第 '+(stageIndex+2)+' 关已开放')+'　冻干 +'+award+'</b></div>'
 }
@@ -4050,9 +4059,9 @@ function recordScore(){
   mergeStored()
   const before=stageHigh(stageIndex),high=Math.max(before??0,points),improved=before!=null&&points>before
   let award=0
-  if(G.index===stageIndex&&done()&&stageIndex===completed){
+  if(G.index===stageIndex&&done()&&stageIndex<=completed){
     bank[stageIndex]=high;saveData('hjm-v8-score-'+stageIndex,high)
-    if(G.phase==='won'&&G.wave===G.waves.length&&G.hp>0){
+    if(stageIndex===completed&&G.phase==='won'&&G.wave===G.waves.length&&G.hp>0){
       award=Tech.award(stageIndex,G.hp)
       completed=stageIndex+1;saveData(progressKey,completed)
     }
@@ -4064,42 +4073,107 @@ function scoreRules(){
   const history=[]
   for(let i=completed-1;i>=Math.max(0,completed-15);i--)
     history.push('<div><span>'+padNumber(i+1)+' · '+sceneAt(i).title+'</span><b>'+formatted(stageHigh(i))+'</b></div>')
-  modal('rules','<div class="cup">'+trophySVG+'</div><h1>计分规则</h1><div class="rulesRows"><div>击败一只敌人<b>+10</b></div><div>守完一波<b>+100</b></div><div>每剩一口冻干<b>+100</b></div><div>成功通关<b>+1,000</b></div></div><p>每关保留最高分，失败也计分。<br>首胜获得 5 份冻干，再加守住的口数。</p>'+(history.length?'<h3>最近通关记录</h3><div class="rulesRows">'+history.join('')+'</div>':'')+'<div class="btns"><button id="go" class="green">知道了</button></div>')
+  modal('rules','<div class="cup">'+trophySVG+'</div><h1>计分规则</h1><div class="rulesRows"><div>击败一只敌人<b>+10</b></div><div>守完一波<b>+100</b></div><div>每剩一口冻干<b>+100</b></div><div>成功通关<b>+1,000</b></div></div><p>每关保留最高分，失败也计分。<br>首胜获得 5 份冻干，再加守住的口数。<br>重玩可以刷新最高分，不重复发放冻干。</p>'+(history.length?'<h3>最近通关记录</h3><div class="rulesRows">'+history.join('')+'</div>':'')+'<div class="btns"><button id="go" class="green">知道了</button></div>')
   $('#go').onclick=closeDialog
 }
-function renderStages(){
-  const list=$('#stageList')
-  mergeStored()
-  const n=testing?testLevel:completed
-  $('#clearCount').textContent=testing?'测试中':'已通关 '+completed+' 关'
-  $('#fillCount').style.width='100%'
-  refreshTech()
-  if(list.dataset.from!==String(n)||list.dataset.dev!==String(testing)){
-    const rows=Array.from({length:15},(_,offset)=>{
-      const i=n+offset,s=sceneAt(i),el=document.createElement('button')
-      el.dataset.stage=i
-      el.innerHTML='<span class="stageMap"><canvas></canvas><em>'+padNumber(i+1)+'</em></span><span class="stageText"><strong>'+s.title+'</strong><span class="features"><span>'+waveCount(i)+' 波</span><i></i><span class="stageStatus"></span></span><span class="recordLine">'+trophySVG+'历史最高分 <span class="recordScore"></span></span></span><span class="goStage"></span>'
-      miniMap(el.querySelector('canvas'),i)
-      el.addEventListener('click',()=>enterStage(i))
-      return el
-    })
-    const fog=document.createElement('div')
-    fog.className='fogRow';fog.style.backgroundImage='linear-gradient(90deg,#162322bb,#20282855,#152827b0),url('+art.fogURL+')'
-    fog.innerHTML=lockSVG+'<b>第 '+(n+16)+' 关 · 待解锁</b>'
-    list.replaceChildren(...rows,fog)
-    list.dataset.from=String(n);list.dataset.dev=String(testing);list.scrollTop=0
-  }
-  for(const el of list.querySelectorAll('[data-stage]')){
+const VISIBLE_AHEAD=15
+let previews=null,dragWindow=false
+function updateCard(el){
     const i=Number(el.dataset.stage),locked=!canEnter(i)
-    const state=testing?'测试关卡':locked?'通过第 '+i+' 关解锁':'当前挑战'
+    const replay=!testing&&i<completed
+    const state=testing?'测试关卡':replay?'已通关 · 可重玩':locked?'通过第 '+i+' 关解锁':'当前挑战'
     const score=testing?null:stageHigh(i),text=formatted(score)
-    el.className='stageCard '+(locked?'locked':'current')
+    el.className='stageCard '+(locked?'locked':replay?'complete':'current')
     el.disabled=locked
     el.setAttribute('aria-label','第 '+(i+1)+' 关 '+sceneAt(i).title+'，'+waveCount(i)+' 波，'+state+'，历史最高分 '+(score===null?'暂无':text))
     el.querySelector('.stageStatus').textContent=state
     el.querySelector('.recordScore').textContent=text
-    el.querySelector('.goStage').innerHTML=locked?lockSVG:chevron
+    el.querySelector('.goStage').innerHTML=locked?lockSVG:replay?tickSVG:chevron
     el.querySelector('.recordLine').style.visibility=testing?'hidden':'visible'
+
+}
+function stageCardAt(i){
+      const s=sceneAt(i),el=document.createElement('button')
+      el.dataset.stage=i
+      el.innerHTML='<span class="stageMap"><canvas></canvas><em>'+padNumber(i+1)+'</em></span><span class="stageText"><strong>'+s.title+'</strong><span class="features"><span>'+waveCount(i)+' 波</span><i></i><span class="stageStatus"></span></span><span class="recordLine">'+trophySVG+'历史最高分 <span class="recordScore"></span></span></span><span class="goStage"></span>'
+      const preview=el.querySelector('canvas');preview.width=1;preview.height=1
+      el.addEventListener('click',()=>enterStage(i))
+
+      updateCard(el)
+      el.setAttribute('aria-posinset',String(i+1))
+      el.setAttribute('aria-setsize',String((testing?testLevel:completed)+VISIBLE_AHEAD))
+      return el
+}
+// Reuse the same scroll list. Only nearby cards need a full-size canvas.
+function watchPreviews(list){
+  if(previews)previews.disconnect()
+  if(!window.IntersectionObserver){
+    for(const el of list.querySelectorAll('[data-stage]'))miniMap(el.querySelector('canvas'),+el.dataset.stage)
+    return
+  }
+  previews=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const node=entry.target,cv=node.querySelector('canvas')
+      if(!node.isConnected||!cv)continue
+      if(entry.isIntersecting&&cv.width===1)miniMap(cv,+node.dataset.stage)
+      else if(!entry.isIntersecting&&cv.width>1){cv.width=1;cv.height=1}
+    }
+  },{root:list,rootMargin:'400px 0px'})
+  for(const el of list.querySelectorAll('[data-stage]'))previews.observe(el)
+}
+function cardRange(list,lo,hi){
+  const n=testing?testLevel:completed, total=n+VISIBLE_AHEAD
+  const fragment=document.createDocumentFragment()
+  for(let i=lo;i<hi;i++)fragment.append(stageCardAt(i))
+  if(hi===total){
+    const fog=document.createElement('div')
+    fog.className='fogRow';fog.style.backgroundImage='linear-gradient(90deg,#162322bb,#20282855,#152827b0),url('+art.fogURL+')'
+    fog.innerHTML=lockSVG+'<b>第 '+(n+16)+' 关 · 待解锁</b>'
+
+    fragment.append(fog)
+  }
+  list.dataset.first=lo;list.dataset.end=hi;list.dataset.total=total
+  list.replaceChildren(fragment)
+  watchPreviews(list)
+}
+// Keep a bounded group of rows mounted for very long saves. Shift the
+// group on scroll, preserving the visual position of a common card.
+const windowSize=180,shiftSize=60
+function shiftCards(){
+  const list=$('#stageList')
+  if(menu!=='lobby'||dragWindow||!list.clientHeight)return
+  const lo=Number(list.dataset.first),hi=Number(list.dataset.end),total=Number(list.dataset.total)
+  if(total<=windowSize)return
+  const up=lo>0&&list.scrollTop<list.clientHeight*.75
+  const down=hi<total&&list.scrollTop+list.clientHeight*1.75>list.scrollHeight
+  if(!up&&!down)return
+  const move=up?-Math.min(shiftSize,lo):Math.min(shiftSize,total-hi)
+  const cols=3
+  const from=Math.max(0,lo+move)
+  const aligned=from-from%cols
+  const targetEnd=Math.min(total,aligned+windowSize+(total-aligned<=windowSize+2?2:0))
+  const key=up?lo:hi-3
+  const match=()=>list.querySelector('[data-stage="'+key+'"]')
+  const y=match().getBoundingClientRect().top,previous=list.scrollTop
+  dragWindow=true
+  cardRange(list,aligned,targetEnd)
+  list.scrollTop=previous+match().getBoundingClientRect().top-y
+  dragWindow=false
+}
+function renderStages(){
+  const list=$('#stageList')
+  mergeStored()
+  const n=testing?testLevel:completed,total=n+VISIBLE_AHEAD
+  $('#clearCount').textContent=testing?'测试中':'已通关 '+completed+' 关'
+  $('#fillCount').style.width='100%'
+  refreshTech()
+  if(list.dataset.from!==String(n)||list.dataset.dev!==String(testing)){
+    const lo=Math.max(0,total-windowSize)
+    cardRange(list,lo-lo%3,total)
+    list.dataset.from=String(n);list.dataset.dev=String(testing);list.scrollTop=0
+    if(lo>0)revealStage(n)
+  }else{
+    for(const el of list.querySelectorAll('[data-stage]'))updateCard(el)
   }
   markEdges()
 }
@@ -4109,7 +4183,15 @@ function markEdges(){
   frame.classList.toggle('more',list.scrollTop+list.clientHeight<list.scrollHeight-5)
 }
 function revealStage(i){
-  const list=$('#stageList'),node=list.querySelector('[data-stage="'+i+'"]');if(!node)return
+  const list=$('#stageList')
+  if(!Number.isSafeInteger(i)||i<0||i>=+list.dataset.total)return
+  let node=list.querySelector('[data-stage="'+i+'"]')
+  if(!node){
+    const total=Number(list.dataset.total),lo=Math.max(0,Math.min(total-windowSize,i-84))
+    cardRange(list,lo-lo%3,Math.min(total,lo+windowSize))
+    node=list.querySelector('[data-stage="'+i+'"]')
+  }
+  if(!node)return
   const clip=list.getBoundingClientRect(),entry=node.getBoundingClientRect()
   if(entry.top<clip.top||entry.bottom>clip.bottom)
     list.scrollTop+=entry.top-clip.top-(clip.height-entry.height)/2
@@ -4142,7 +4224,14 @@ function wireCampaign(){
   }
   headerAction($('#toTitle'),()=>{SFX.play('tap');showTitle()})
   headerAction($('#scoreGuide'),scoreRules)
-  list.addEventListener('scroll',markEdges,{passive:true})
+  list.addEventListener('scroll',()=>{shiftCards();markEdges()},{passive:true})
+  $('#clearCount').onclick=()=>revealStage(testing?testLevel:completed)
+  list.addEventListener('keydown',e=>{
+    if(e.key==='Home'||e.key==='End'){
+      e.preventDefault();revealStage(e.key==='Home'?0:Number(list.dataset.total)-1)
+      list.scrollTop=e.key==='Home'?0:list.scrollHeight
+    }
+  })
   window.addEventListener('resize',()=>{if(menu==='lobby')requestAnimationFrame(markEdges)})
   // Browser-native touch panning and wheel scrolling. Desktop drag is optional.
   let drag=null,block=false
@@ -5107,7 +5196,7 @@ function pauseGame(){
   }
 }
 function help(){
-  modal('help','<h1>冻干保卫指南</h1><div class="guide"><b>闯关规则</b>　通过当前关卡后继续前进。每过 3 关解锁一只猫，直到第 60 关。每关首胜得 5 份冻干，另加守住的口数，可用于升级科技。<br><br><b>守住 10 口冻干</b>　每关守住 10 至 18 波，每漏一只被偷吃一口。最后的医生一旦到达，整盘都会被端走。<p>点猫卡查看技能，再点 + 号部署，也能拖到路边空地。点场上的猫可以升级或出售。<br>布阵后点「开始守卫」。点旗子预览敌人，鼠标悬停或长按大招可查看技能。</p>'+
+  modal('help','<h1>冻干保卫指南</h1><div class="guide"><b>闯关规则</b>　已通关的关卡可以重玩，后面展示 15 个未通关的关卡。每过 3 关解锁一只猫，直到第 60 关。每关首胜得 5 份冻干，另加守住的口数，可用于升级科技。<br><br><b>守住 10 口冻干</b>　每关守住 10 至 18 波，每漏一只被偷吃一口。最后的医生一旦到达，整盘都会被端走。<p>点猫卡查看技能，再点 + 号部署，也能拖到路边空地。点场上的猫可以升级或出售。<br>布阵后点「开始守卫」。点旗子预览敌人，鼠标悬停或长按大招可查看技能。</p>'+
     allCats.filter(available).map(k=>'<div class="infoCat">'+img(k)+'<div><b>'+TOWERS[k].name+'</b>　'+(k==='bowl'?'每 4 秒产鱼，':'')+powers[k]+'。</div></div>').join('')+
     '<p><b>缺鱼干？</b>　点障碍物让附近猫塔集火，再点取消。问号箱里藏着一只大橘，能反向碾过整条路，对医生造成 15% 伤害。</p><p><b>开罐头</b> 全场定身 3 秒，冷却 28 秒。<b>大合唱</b> 怒气攒满后全塔加速 50%，持续 8 秒。</p><b>第 5 波</b> 洗澡盆会分裂成 3 只泡泡怪。<br><b>最后一波</b> 医生每 10 秒给猫套圈，停攻 5 秒。连点被套的猫 3 下就能摘掉。</div><div class="btns"><button class="green" id="go">知道了</button></div>')
   $('#go').onclick=resume
@@ -5139,7 +5228,7 @@ function results(){
   label(c,formatted(record.high),360,490,20,'#a95c23',null)
   label(c,win?'今天这盘，谁也别想动。':'下次一定把罐头留到最后。',225,559,17,'#854c28',null)
   const url=a.toDataURL('image/png');
-  modal('result',unlockBanner(win,record.award)+(!savedOK?'<p>本次记录仅在当前页面有效。</p>':'')+'<img class="score shot" alt="'+rank+'，本局得分 '+record.points+'，历史最高分 '+record.high+'，守住 '+G.hp+' 口冻干，哈气 '+G.hisses+' 次" src="'+url+'"><div class="btns"><button class="gold" id="save">保存战绩图</button>'+(!win||testing?'<button class="green" id="retry">再来一局</button>':'')+'</div><div class="btns routes"><button id="homeResult">返回选关</button>'+(win?'<button id="advance">下一关　›</button>':'')+'</div>')
+  modal('result',unlockBanner(win,record.award)+(!savedOK?'<p>本次记录仅在当前页面有效。</p>':'')+'<img class="score shot" alt="'+rank+'，本局得分 '+record.points+'，历史最高分 '+record.high+'，守住 '+G.hp+' 口冻干，哈气 '+G.hisses+' 次" src="'+url+'"><div class="btns"><button class="gold" id="save">保存战绩图</button><button class="green" id="retry">再来一局</button></div><div class="btns routes"><button id="homeResult">返回选关</button>'+(win?'<button id="advance">下一关　›</button>':'')+'</div>')
   $('#homeResult').onclick=showHome
   if(testing){const b=document.createElement('button');b.id='resultSettings';b.textContent='设置与退出测试';b.onclick=()=>{showHome();options()};$('#modal .routes').append(b)}
   if($('#advance'))$('#advance').onclick=()=>{if(testing)testLevel=stageIndex+1;enterStage(stageIndex+1)}
