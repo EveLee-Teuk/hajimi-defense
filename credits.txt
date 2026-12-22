@@ -1,0 +1,163 @@
+《哈基米保卫战》V6 音频来源与署名
+
+【背景音乐 · 原声吉他】
+Jason Shaw — SOLO ACOUSTIC GUITAR，专辑 Audionautix: Acoustic，2011 年。
+原始发布页 https://freemusicarchive.org/music/Jason_Shaw/Audionautix_Acoustic/SOLO_ACOUSTIC_GUITAR_3-11
+录音文件 https://commons.wikimedia.org/wiki/File:Jason_Shaw_-_SOLO_ACOUSTIC_GUITAR.ogg
+采用 CC BY 3.0 US 许可 https://creativecommons.org/licenses/by/3.0/us/
+guitar 使用整首录音，调整音量、淡入淡出并转为 MP3。hurry 从原曲第 41 秒开始取段，保持原音高并调整为 1.5 倍速度，叠入大合唱。两者均用于游戏及试听片段。
+
+【新增背景音乐 · 原声吉他】
+下列三首乐曲由 Jason Shaw 创作并发布于 Audionautix，原始曲目页列于
+https://audionautix.com/free-music/acoustic
+按发布网站所列的 Creative Commons Attribution 4.0 International（CC BY 4.0）许可使用。
+https://creativecommons.org/licenses/by/4.0/
+
+第 2 首　Jason Shaw — Solo Acoustic #5
+https://audionautix.com/Music/SoloAcoustic5.mp3
+
+第 3 首　Jason Shaw — Solo Acoustic #3
+https://audionautix.com/Music/SoloAcoustic3.mp3
+
+第 4 首　Jason Shaw — Acoustic Guitar #1
+https://audionautix.com/Music/AcousticGuitar1.mp3
+
+游戏内的 acoustic2、acoustic3、acoustic4 分别对应上述曲目。保留完整演奏和原速，调整音量，首尾作短淡化并转为 32 kHz 的立体声 MP3。
+
+【猫声实录】
+
+以下五段原始录音来自 Wikimedia Commons。游戏使用了节选，经过高低通滤波、淡入淡出、峰值调整和 MP3 转码。片段保留原录音音高，游戏中保持原始音高和速度。
+
+1. meow.mp3 · 成年母猫叫声
+George Miquilena，2012-07-17，Maullido de gata hembra.ogg
+原录音 0.000 至 0.940 秒，CC0 1.0
+https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra.ogg
+
+2. meow2.mp3 · 幼年母猫叫声
+George Miquilena，2012-07-17，Maullido de gata hembra joven.ogg
+原录音 0.043 至 1.115 秒，CC0 1.0
+https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra_joven.ogg
+
+3. meow3.mp3 · 想出门的猫
+Heismark，2010-10-08，Meow of a pleading cat.oga
+原录音 6.646 至 7.780 秒，作者自行发布至公有领域
+https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga
+
+4. hiss.mp3 · 猫哈气
+Zabuhailo，2012-02-18，Cat hissing - Zabuhailo.wav
+原录音 1.347 至 2.095 秒，CC0 1.0
+https://commons.wikimedia.org/wiki/File:Cat_hissing_-_Zabuhailo.wav
+https://freesound.org/people/Zabuhailo/sounds/146960/
+
+5. purr.mp3 · 猫打呼噜
+Mysid，2007-07-31，Purring cat.oga
+原录音 0.430 至 1.930 秒，作者自行发布至公有领域
+https://commons.wikimedia.org/wiki/File:Purring_cat.oga
+
+CC0 1.0 说明
+https://creativecommons.org/publicdomain/zero/1.0/
+
+物件及脚步实录
+
+每段均取自原始录音，保留实际音高与速度。剪辑时转单声道，做 46–75 Hz 高通滤波、8 毫秒淡入和 34 毫秒淡出，峰值调整至约 −2 dBFS，导出为 44.1 kHz、192 kbps MP3。截取时间按 Wikimedia Commons 的 Ogg 或 Freesound 的 HQ MP3 从头计时。
+
+木质敲击
+stephan，Knocking on Wood or Door，2007-04-26，PDSounds 编号 198，作者发布至公有领域。
+https://commons.wikimedia.org/wiki/File:Knocking_on_wood_or_door.ogg
+wood.mp3　0.469–0.721 秒
+wood2.mp3　0.738–1.043 秒
+
+纸张撕开
+FOSSarts，Sharp and quick teabag paper envelope rip 1，2024-06-09，CC0 1.0。
+使用 Zoom H1 essential 录下撕开茶包外纸的声音。
+https://freesound.org/people/FOSSarts/sounds/740171/
+paper.mp3　0.709–1.043 秒
+
+衣料挥动
+saturdaysoundguy，Shirt Whoosh 2.wav，2017-05-05，CC0 1.0。
+用 Rode NTG-3 和 Audiobox 44VLS 录下挥动衬衫的声音。
+https://freesound.org/people/saturdaysoundguy/sounds/391447/
+cloth.mp3　0.460–0.825 秒
+cloth2.mp3　3.570–3.953 秒
+cloth3.mp3　6.900–7.268 秒
+
+木地板上的脚步
+FOSSarts，male footsteps on wood floor 3，2024-06-09，CC0 1.0。
+使用 Zoom H1 essential 录下未穿鞋在家中木地板行走的声音。
+https://freesound.org/people/FOSSarts/sounds/740291/
+step.mp3　3.111–3.642 秒
+step2.mp3　3.887–4.238 秒
+step3.mp3　6.912–7.302 秒
+
+CC0 1.0 说明
+https://creativecommons.org/publicdomain/zero/1.0/
+
+厨房与水声实录
+
+以下片段保留原录音速度和音高。各段均作节选、去除部分低频与高频噪声、短淡入淡出、峰值调整，并转为 44.1 kHz 单声道 MP3。时间以原始素材起点为零，单位为秒。
+
+can.mp3　汽水罐拉环开启
+Staile，2007-11-12，Audio recording opening soda beverage can.ogg，节选 0.615–1.316
+CC BY 3.0 Unported
+https://commons.wikimedia.org/wiki/File:Audio_recording_opening_soda_beverage_can.ogg
+https://creativecommons.org/licenses/by/3.0/
+
+bowl.mp3、bowl2.mp3　金属勺碰瓷碗
+hugh，2008-05-10，Mixing spices.ogg，节选 4.044–4.586、3.764–4.033
+作者发布至公有领域，PDSounds
+https://commons.wikimedia.org/wiki/File:Mixing_spices.ogg
+
+pot.mp3、pot2.mp3　敲击金属锅及锅盖
+stilgar，2008-08-26，Metal pot and lid percu.ogg，节选 3.894–4.411、4.810–5.258
+作者发布至公有领域，PDSounds
+https://commons.wikimedia.org/wiki/File:Metal_pot_and_lid_percu.ogg
+
+splash.mp3、splash2.mp3　浴盆内的水花
+gradha，2009-07-23，Bathtub water splashes.ogg，节选 42.084–43.421、12.268–13.527
+作者发布至公有领域，PDSounds
+https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg
+
+drop.mp3、drop2.mp3　水槽里容器排出的气泡
+stephan，2007-12-07，Water bubbles chortling.ogg，节选 22.172–22.453、21.570–21.855
+作者发布至公有领域，PDSounds
+https://commons.wikimedia.org/wiki/File:Water_bubbles_chortling.ogg
+
+吸尘器、硬币、鼠标与零食实录
+
+原始录音均作截取、头尾微淡化、峰值调整和 MP3 转码。成品为 44.1 kHz 单声道。以下为原始录音中的剪辑位置，单位为秒。
+
+1. vacuumStart.mp3、vacuum.mp3
+katfolker，2018-04-28，Vacuum Cleaner
+Freesound，CC0 1.0
+https://freesound.org/people/katfolker/sounds/426880/
+启动声截取 2.089–3.116。运行声截取 20.100–25.250，以 0.150 秒等功率交叉淡化衔接首尾，生成 5 秒循环。
+录音取自该页提供的高质量 MP3 分享文件。
+https://cdn.freesound.org/previews/426/426880_8244073-hq.mp3
+
+2. click.mp3
+Darklanlan，2016-06-09，Computer mouse single click.ogg
+Wikimedia Commons，CC0 1.0
+https://commons.wikimedia.org/wiki/File:Computer_mouse_single_click.ogg
+NEC ECM-S5002 鼠标单击，截取 0.290–0.460。
+
+3. coin.mp3
+ezwa，2007-04-18，Coin dropped on wooden floor.ogg
+PDSounds，经 Wikimedia Commons 收录，作者发布至公有领域
+https://commons.wikimedia.org/wiki/File:Coin_dropped_on_wooden_floor.ogg
+硬币落在木地板上，截取 0.857–1.285。
+
+4. coin2.mp3
+ezwa，2007-04-18，Shaking coins in palm.ogg
+PDSounds，经 Wikimedia Commons 收录，作者发布至公有领域
+https://commons.wikimedia.org/wiki/File:Shaking_coins_in_palm.ogg
+手掌中晃动零钱，截取 0.376–0.595。
+
+5. crunch.mp3、crunch2.mp3
+earthcalling，2007-04-02，Eating snacks.ogg
+PDSounds，经 Wikimedia Commons 收录，作者发布至公有领域
+https://commons.wikimedia.org/wiki/File:Eating_snacks.ogg
+零食咀嚼与包装袋窸窣声，分别截取 20.902–21.390、14.140–14.951。
+
+CC0 1.0 说明
+https://creativecommons.org/publicdomain/zero/1.0/
+
