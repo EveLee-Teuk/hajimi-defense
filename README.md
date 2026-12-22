@@ -6,6 +6,12 @@
 
 手机轻触或拖动猫卡，电脑可用鼠标操作。点击旗子预览敌人。进度和最高分保存在当前浏览器中。
 
+## 安卓离线版
+
+[下载安卓安装包](https://github.com/EveLee-Teuk/hajimi-defense/releases/latest/download/hajimi-defense.apk)　[查看版本说明与校验值](https://github.com/EveLee-Teuk/hajimi-defense/releases/latest)
+
+安卓 8.0 及以上版本，需启用较新的 Android 系统 WebView。安装包内置游戏和音乐，支持重力感应切换横竖屏。应用存档与网页存档分别保存在本机。
+
 ## 音乐与音效
 
 - Jason Shaw 的《Solo Acoustic Guitar》按 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 使用。
